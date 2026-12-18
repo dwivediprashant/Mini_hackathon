@@ -3,7 +3,7 @@
 MedPriority is a Spring Boot MVP for the LNCT-HCL Mini Hackathon problem statement 2. It supports patient and doctor registration, appointment booking, duplicate-slot prevention, patient tokens, emergency-first queues, and appointment status updates.
 
 
-## Stack
+## Tech Stack
 
 - Java 21 and Spring Boot
 - Spring MVC REST APIs
