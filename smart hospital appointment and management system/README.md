@@ -1,6 +1,6 @@
-# CareQueue - Smart Hospital Appointment & Emergency Management
+# MedPriority - Smart Hospital Appointment & Emergency Management
 
-CareQueue is a Spring Boot MVP for the LNCT-HCL Mini Hackathon problem statement 2. It supports patient and doctor registration, appointment booking, duplicate-slot prevention, patient tokens, emergency-first queues, and appointment status updates.
+MedPriority is a Spring Boot MVP for the LNCT-HCL Mini Hackathon problem statement 2. It supports patient and doctor registration, appointment booking, duplicate-slot prevention, patient tokens, emergency-first queues, and appointment status updates.
 
 > This is a training/demo application, not a clinical triage or patient-care system. Emergency priority is a simple queue flag and does not replace medical assessment.
 
@@ -129,7 +129,7 @@ npm run build
 
 ## Postman
 
-Import [`postman/CareQueue.postman_collection.json`](postman/CareQueue.postman_collection.json), set `baseUrl` to `http://localhost:8080`, and run requests in order. The collection creates a patient and doctor, saves their IDs, books a future appointment, then retrieves and updates it.
+Import [`postman/MedPriority.postman_collection.json`](postman/MedPriority.postman_collection.json), set `baseUrl` to `http://localhost:8080`, and run requests in order. The collection creates a patient and doctor, saves their IDs, books a future appointment, then retrieves and updates it.
 
 To register manually in Postman, choose `POST`, enter `http://localhost:8080/api/patients`, select **Body → raw → JSON**, and send the patient JSON example above. Register a doctor the same way using `POST http://localhost:8080/api/doctors` and the doctor JSON example. The response includes the new record's `id`, which you need when booking an appointment.
 
