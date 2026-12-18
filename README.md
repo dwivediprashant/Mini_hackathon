@@ -2,7 +2,6 @@
 
 MedPriority is a Spring Boot MVP for the LNCT-HCL Mini Hackathon problem statement 2. It supports patient and doctor registration, appointment booking, duplicate-slot prevention, patient tokens, emergency-first queues, and appointment status updates.
 
-> This is a training/demo application, not a clinical triage or patient-care system. Emergency priority is a simple queue flag and does not replace medical assessment.
 
 ## Stack
 
@@ -13,46 +12,62 @@ MedPriority is a Spring Boot MVP for the LNCT-HCL Mini Hackathon problem stateme
 - H2 for automated tests
 - React and TypeScript frontend built with Vite
 
-## Run locally
+## Architecture diagram
 
-1. Install JDK 21, Node.js 20 or later, and MySQL 8 or later. Make sure `JAVA_HOME` points to JDK 21; Maven uses `JAVA_HOME` even if another Java version is first on `PATH`.
-2. Create the database:
 
-   ```sql
-   CREATE DATABASE hospital_management;
-   ```
+<img width="6144" height="5028" alt="dwivediprashant-mini_hackathon-diagram" src="https://github.com/user-attachments/assets/8c3909a5-13bf-40af-a13e-efa8492543c7" />
 
-   The SQL schema is in [`database/schema.sql`](database/schema.sql).
-3. Configure your MySQL connection. Defaults are `localhost:3306`, database `hospital_management`, user `root`, and an empty password. Override with environment variables when needed:
 
-   **PowerShell**
 
-   ```powershell
-   $env:DB_URL = "jdbc:mysql://localhost:3306/hospital_management"
-   $env:DB_USERNAME = "root"
-   $env:DB_PASSWORD = "your-local-password"
-   ```
+## Folder structure
 
-4. Build the React frontend so Spring Boot can serve it:
-
-   ```powershell
-   Push-Location frontend
-   npm install
-   npm run build
-   Pop-Location
-   ```
-
-5. Start the Spring Boot server:
-
-   ```powershell
-   .\mvnw.cmd spring-boot:run
-   ```
-
-6. Open [http://localhost:8080](http://localhost:8080) for the React dashboard. The REST API is also available for Postman at the same host.
-
-For frontend development with hot reload, start the backend, then run `npm run dev` from the `frontend` directory and open the URL Vite prints (usually `http://localhost:5173`). API requests are proxied to Spring Boot on port 8080.
-
-Hibernate updates the local schema on startup (`spring.jpa.hibernate.ddl-auto=update`). Do not use this setting as a production migration strategy.
+```text
+hospital-appointment_and_management_system/
+├── .github/
+├── .mvn/
+├── .vscode/
+├── database/
+│   └── schema.sql
+├── frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── src/
+│       ├── App.tsx
+│       ├── App.test.tsx
+│       ├── main.tsx
+│       ├── style.css
+│       └── test/
+│           └── setup.ts
+├── postman/
+│   └── CareQueue.postman_collection.json
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/hospital_appointment_and_management_system/
+│   │   │   ├── api/          # Request/response DTOs and API errors
+│   │   │   ├── controller/   # REST endpoints
+│   │   │   ├── exception/    # API exception handling
+│   │   │   ├── model/        # JPA entities and enums
+│   │   │   ├── repository/   # Spring Data repositories
+│   │   │   ├── service/      # Business logic
+│   │   │   └── HospitalAppointmentAndManagementSystemApplication.java
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       ├── static/       # Built frontend served by Spring Boot
+│   │       └── templates/
+│   └── test/
+│       ├── java/com/example/hospital_appointment_and_management_system/
+│       │   └── HospitalAppointmentAndManagementSystemApplicationTests.java
+│       └── resources/
+│           └── application.properties
+├── target/                   # Generated Maven build output
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+├── README.md
+└── HELP.md
+```
 
 ## REST API
 
@@ -127,16 +142,41 @@ npm test
 npm run build
 ```
 
-## Postman
+## Run locally
 
-Import [`postman/MedPriority.postman_collection.json`](postman/MedPriority.postman_collection.json), set `baseUrl` to `http://localhost:8080`, and run requests in order. The collection creates a patient and doctor, saves their IDs, books a future appointment, then retrieves and updates it.
+1. Install JDK 21, Node.js 20 or later, and MySQL 8 or later. Make sure `JAVA_HOME` points to JDK 21; Maven uses `JAVA_HOME` even if another Java version is first on `PATH`.
+2. Create the database:
 
-To register manually in Postman, choose `POST`, enter `http://localhost:8080/api/patients`, select **Body → raw → JSON**, and send the patient JSON example above. Register a doctor the same way using `POST http://localhost:8080/api/doctors` and the doctor JSON example. The response includes the new record's `id`, which you need when booking an appointment.
+   ```sql
+   CREATE DATABASE hospital_management;
+   ```
 
-## Demo walkthrough
+   The SQL schema is in [`database/schema.sql`](database/schema.sql).
+3. Configure your MySQL connection. Defaults are `localhost:3306`, database `hospital_management`, user `root`, and an empty password. Override with environment variables when needed:
 
-1. Register a doctor with a specialization and register two patients from the dashboard.
-2. Book a standard appointment and then an emergency appointment for the same doctor at a different time.
-3. Confirm emergency appointments appear first in the queue and tokens are assigned.
-4. Change an appointment status to `IN_PROGRESS`, then `COMPLETED`.
-5. Attempt to book an already occupied doctor/time slot and show the conflict response.
+   **PowerShell**
+
+   ```powershell
+   $env:DB_URL = "jdbc:mysql://localhost:3306/hospital_management"
+   $env:DB_USERNAME = "root"
+   $env:DB_PASSWORD = "your-local-password"
+   ```
+
+4. Build the React frontend so Spring Boot can serve it:
+
+   ```powershell
+   Push-Location frontend
+   npm install
+   npm run build
+   Pop-Location
+   ```
+
+5. Start the Spring Boot server:
+
+   ```powershell
+   .\mvnw.cmd spring-boot:run
+   ```
+
+6. Open [http://localhost:8080](http://localhost:8080) for the React dashboard
+
+
